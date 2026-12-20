@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}CSR | Murojaatlar{% endblock %}
+
+{% block content %}
+  <h1>Murojaatlar</h1>
+  <p class="izoh">User (client) side rendering: server bo'sh jadval berdi, ma'lumotni brauzer API dan oldi.</p>
+
+  <form class="qidiruv" id="qidiruv">
+    <input type="search" name="search" placeholder="Qidirish">
+    <button type="submit">Qidirish</button>
+  </form>
+
+  <div class="jadval">
+    <table>
+      <thead>
+        <tr>
+          <th>Mavzu</th>
+          <th>Bo'lim</th>
+          <th>Kimdan</th>
+          <th>Holat</th>
+          <th>Sana</th>
+        </tr>
+      </thead>
+      <tbody id="qatorlar"></tbody>
+    </table>
+  </div>
+
+  <div class="sahifalar">
+    <button type="button" id="oldingi" hidden>Oldingi</button>
+    <button type="button" id="keyingi" hidden>Keyingi</button>
+  </div>
+
+  <script src="{% static 'js/csr.js' %}"></script>
+{% endblock %}

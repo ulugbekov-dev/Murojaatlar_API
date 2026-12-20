@@ -1,0 +1,32 @@
+{% load static %}<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Murojaatlar{% endblock %}</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+  <header>
+    <strong>Murojaatlar</strong>
+    <nav>
+      <a href="{% url 'ssr' %}">SSR</a>
+      <a href="{% url 'csr' %}">CSR</a>
+      <a href="{% url 'docs' %}">Swagger</a>
+      <a href="{% url 'redoc' %}">Redoc</a>
+      {% if user.is_authenticated %}
+        <form method="post" action="{% url 'rest_framework:logout' %}">
+          {% csrf_token %}
+          <button type="submit">Chiqish ({{ user.username }})</button>
+        </form>
+      {% else %}
+        <a href="{% url 'rest_framework:login' %}?next={{ request.path }}">Kirish</a>
+      {% endif %}
+    </nav>
+  </header>
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>
